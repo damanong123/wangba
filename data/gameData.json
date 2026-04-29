@@ -1,0 +1,383 @@
+{
+  "assets": 10020,
+  "onlinePlayers": [],
+  "waitingCustomers": [
+    {
+      "id": 2,
+      "name": "鲁三",
+      "idCard": "110101199008117958",
+      "targetLevel": "high",
+      "targetLevelName": "高端区",
+      "balance": 100,
+      "status": "waiting"
+    },
+    {
+      "id": 3,
+      "name": "卫六",
+      "idCard": "110101199004125485",
+      "targetLevel": "high",
+      "targetLevelName": "高端区",
+      "balance": 40,
+      "status": "waiting"
+    },
+    {
+      "id": 4,
+      "name": "韦四",
+      "idCard": "110101200902017899",
+      "targetLevel": "mid",
+      "targetLevelName": "中端区",
+      "balance": 10,
+      "status": "waiting"
+    },
+    {
+      "id": 5,
+      "name": "费九",
+      "idCard": "110101199001053624",
+      "targetLevel": "high",
+      "targetLevelName": "高端区",
+      "balance": 40,
+      "status": "waiting"
+    },
+    {
+      "id": 6,
+      "name": "常二",
+      "idCard": "110101199408265999",
+      "targetLevel": "low",
+      "targetLevelName": "平民区",
+      "balance": 25,
+      "status": "waiting"
+    },
+    {
+      "id": 7,
+      "name": "苏六",
+      "idCard": "110101199002042716",
+      "targetLevel": "mid",
+      "targetLevelName": "中端区",
+      "balance": 40,
+      "status": "waiting"
+    }
+  ],
+  "computers": [
+    {
+      "id": 1,
+      "level": "high",
+      "levelName": "高端区",
+      "price": 20,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 2,
+      "level": "high",
+      "levelName": "高端区",
+      "price": 20,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 3,
+      "level": "high",
+      "levelName": "高端区",
+      "price": 20,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 4,
+      "level": "high",
+      "levelName": "高端区",
+      "price": 20,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 5,
+      "level": "high",
+      "levelName": "高端区",
+      "price": 20,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 6,
+      "level": "high",
+      "levelName": "高端区",
+      "price": 20,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 7,
+      "level": "high",
+      "levelName": "高端区",
+      "price": 20,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 8,
+      "level": "high",
+      "levelName": "高端区",
+      "price": 20,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 9,
+      "level": "mid",
+      "levelName": "中端区",
+      "price": 10,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 10,
+      "level": "mid",
+      "levelName": "中端区",
+      "price": 10,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 11,
+      "level": "mid",
+      "levelName": "中端区",
+      "price": 10,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 12,
+      "level": "mid",
+      "levelName": "中端区",
+      "price": 10,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 13,
+      "level": "mid",
+      "levelName": "中端区",
+      "price": 10,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 14,
+      "level": "mid",
+      "levelName": "中端区",
+      "price": 10,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 15,
+      "level": "mid",
+      "levelName": "中端区",
+      "price": 10,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 16,
+      "level": "mid",
+      "levelName": "中端区",
+      "price": 10,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 17,
+      "level": "mid",
+      "levelName": "中端区",
+      "price": 10,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 18,
+      "level": "mid",
+      "levelName": "中端区",
+      "price": 10,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 19,
+      "level": "mid",
+      "levelName": "中端区",
+      "price": 10,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 20,
+      "level": "mid",
+      "levelName": "中端区",
+      "price": 10,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 21,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 22,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 23,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 24,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 25,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 26,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 27,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 28,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 29,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 30,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 31,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 32,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 33,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 34,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 35,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 36,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 37,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 38,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 39,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    },
+    {
+      "id": 40,
+      "level": "low",
+      "levelName": "平民区",
+      "price": 5,
+      "status": "available",
+      "player": null
+    }
+  ],
+  "customerIdCounter": 8
+}
