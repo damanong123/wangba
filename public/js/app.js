@@ -132,9 +132,12 @@ function updateWaitingList() {
       <div class="waiting-customer" data-id="${customer.id}">
         <div class="customer-info">
           <span class="customer-name">${customer.name}</span>
-          <span class="customer-target">目标: ${customer.targetLevelName}</span>
+          <span class="customer-target">ID: ${customer.idCard}</span>
         </div>
-        <div class="customer-balance">携带金额: ${formatCurrency(customer.balance)}</div>
+        <div class="customer-info" style="margin-top: 5px;">
+          <span class="customer-target" style="font-size: 12px;">目标: ${customer.targetLevelName}</span>
+          <span class="customer-balance">携带金额: ${formatCurrency(customer.balance)}</span>
+        </div>
       </div>
     `;
   });
@@ -379,13 +382,18 @@ function renderPlayersTable() {
     const timeLeft = player.endTime - now;
     const zoneClass = `zone-${player.level}`;
     
+    const timeLeftMs = Math.max(0, timeLeft);
+    const totalDurationMs = player.endTime - player.startTime;
+    const remainingRatio = timeLeftMs / totalDurationMs;
+    const remainingFee = Math.round(player.totalCost * remainingRatio);
+    
     html += `
       <tr>
         <td class="computer-col">#${player.computerId}</td>
         <td class="name-col">${player.name}</td>
-        <td class="id-card-col">${formatIdCard(player.idCard)}</td>
+        <td class="id-card-col">${player.idCard}</td>
         <td class="zone-col"><span class="${zoneClass}">${player.levelName}</span></td>
-        <td class="balance-col">${formatCurrency(player.balance)}</td>
+        <td class="balance-col">${formatCurrency(remainingFee)}</td>
         <td class="time-col">${formatTimeLeft(timeLeft)}</td>
         <td class="action-col">
           <button class="btn btn-danger btn-small checkout-btn" data-player-id="${player.id}">下机</button>

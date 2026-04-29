@@ -1,16 +1,7 @@
 {
-  "assets": 10020,
+  "assets": 10040,
   "onlinePlayers": [],
   "waitingCustomers": [
-    {
-      "id": 2,
-      "name": "鲁三",
-      "idCard": "110101199008117958",
-      "targetLevel": "high",
-      "targetLevelName": "高端区",
-      "balance": 100,
-      "status": "waiting"
-    },
     {
       "id": 3,
       "name": "卫六",
@@ -53,6 +44,15 @@
       "idCard": "110101199002042716",
       "targetLevel": "mid",
       "targetLevelName": "中端区",
+      "balance": 40,
+      "status": "waiting"
+    },
+    {
+      "id": 8,
+      "name": "安一",
+      "idCard": "881485",
+      "targetLevel": "high",
+      "targetLevelName": "高端区",
       "balance": 40,
       "status": "waiting"
     }
@@ -379,5 +379,5 @@
       "player": null
     }
   ],
-  "customerIdCounter": 8
+  "customerIdCounter": 9
 }

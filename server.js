@@ -84,21 +84,27 @@ function saveGameData(data) {
   fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2));
 }
 
-// 生成随机身份证
-function generateIdCard() {
-  const areaCode = '110101';
-  const year = Math.floor(Math.random() * 30) + 1980;
-  const month = String(Math.floor(Math.random() * 12) + 1).padStart(2, '0');
-  const day = String(Math.floor(Math.random() * 28) + 1).padStart(2, '0');
-  const sequence = String(Math.floor(Math.random() * 1000)).padStart(3, '0');
-  const checkCode = String(Math.floor(Math.random() * 10));
-  return `${areaCode}${year}${month}${day}${sequence}${checkCode}`;
+// 生成6位不重复的随机ID
+function generateUniqueId(data) {
+  const existingIds = new Set();
+  
+  data.waitingCustomers.forEach(c => existingIds.add(c.idCard));
+  data.onlinePlayers.forEach(p => existingIds.add(p.idCard));
+  
+  let id;
+  let attempts = 0;
+  do {
+    id = String(Math.floor(100000 + Math.random() * 900000));
+    attempts++;
+  } while (existingIds.has(id) && attempts < 1000);
+  
+  return id;
 }
 
 // 生成随机客户
 function generateCustomer(data) {
   const name = NAME_POOL[Math.floor(Math.random() * NAME_POOL.length)];
-  const idCard = generateIdCard();
+  const idCard = generateUniqueId(data);
   
   // 随机选择想要的配置等级
   const levels = Object.keys(CONFIG_LEVELS);
