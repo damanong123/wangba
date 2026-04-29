@@ -128,6 +128,8 @@ function updateWaitingList() {
 
   let html = '';
   gameState.waitingCustomers.forEach(customer => {
+    const balance = customer.balance || 0;
+    const cash = customer.cash || 0;
     html += `
       <div class="waiting-customer" data-id="${customer.id}">
         <div class="customer-info">
@@ -136,7 +138,7 @@ function updateWaitingList() {
         </div>
         <div class="customer-info" style="margin-top: 5px;">
           <span class="customer-target" style="font-size: 12px;">目标: ${customer.targetLevelName}</span>
-          <span class="customer-balance">携带金额: ${formatCurrency(customer.balance)}</span>
+          <span class="customer-balance">网费: ${formatCurrency(balance)} | 现金: ${formatCurrency(cash)}</span>
         </div>
       </div>
     `;
@@ -243,14 +245,33 @@ async function startCustomerDialog(customerId) {
   gameState.currentCustomer = customer;
   elements.dialogCustomerName.textContent = customer.name;
   
-  // 显示初始对话
   addDialogBubble(`您好，请问${customer.targetLevelName}多少钱一小时？`, 'customer');
   
-  // 延迟显示收银台回复
   setTimeout(() => {
     const levelConfig = gameState.configLevels[customer.targetLevel];
-    addDialogBubble(`您好，${customer.targetLevelName}是${formatCurrency(levelConfig.price)}一小时。请问您想上几个小时？`, 'cashier');
-    showHoursSelector(customer, customer.targetLevel);
+    const pricePerHour = levelConfig.price;
+    const balance = customer.balance || 0;
+    const cash = customer.cash || 0;
+    
+    addDialogBubble(`您好，${customer.targetLevelName}是${formatCurrency(pricePerHour)}一小时。您当前网费余额${formatCurrency(balance)}，携带现金${formatCurrency(cash)}。`, 'cashier');
+    
+    setTimeout(() => {
+      if (balance < pricePerHour) {
+        if (balance === 0) {
+          addDialogBubble(`您的网费余额为0，请先充值。`, 'cashier');
+        } else {
+          addDialogBubble(`您的余额不足（需要至少${formatCurrency(pricePerHour)}），请先充值。`, 'cashier');
+        }
+        setTimeout(() => {
+          showRechargeOptions(customer, customer.targetLevel);
+        }, 500);
+      } else {
+        addDialogBubble(`您的余额足够。请问您想上几个小时？或者需要充值吗？`, 'cashier');
+        setTimeout(() => {
+          showOptionsAfterPrice(customer, customer.targetLevel);
+        }, 500);
+      }
+    }, 500);
   }, 500);
 
   elements.dialogPanel.classList.remove('hidden');
@@ -263,6 +284,111 @@ function addDialogBubble(text, type) {
   bubble.textContent = text;
   elements.dialogContent.appendChild(bubble);
   elements.dialogContent.scrollTop = elements.dialogContent.scrollHeight;
+}
+
+// 显示充值选项
+function showRechargeOptions(customer, level) {
+  const cash = customer.cash || 0;
+  const levelConfig = gameState.configLevels[level];
+  const pricePerHour = levelConfig.price;
+  
+  let optionsHtml = '';
+  const rechargeAmounts = [pricePerHour, pricePerHour * 2, pricePerHour * 3, pricePerHour * 5];
+  
+  for (const amount of rechargeAmounts) {
+    if (amount <= cash) {
+      optionsHtml += `<button class="hours-btn" data-amount="${amount}">充值 ${formatCurrency(amount)}</button>`;
+    }
+  }
+  
+  if (cash > 0) {
+    const maxRecharge = Math.min(cash, pricePerHour * 10);
+    if (!rechargeAmounts.includes(maxRecharge)) {
+      optionsHtml += `<button class="hours-btn" data-amount="${maxRecharge}">全部充值 (${formatCurrency(maxRecharge)})</button>`;
+    }
+  }
+  
+  elements.dialogActions.innerHTML = `
+    <div class="hours-selector">
+      <div style="color: #ffd93d; margin-bottom: 10px; font-size: 13px;">可充值金额（从现金中扣除）：</div>
+      <div class="hours-options">
+        ${optionsHtml || '<div style="color: #ff6b6b;">现金不足，无法充值</div>'}
+      </div>
+    </div>
+  `;
+  
+  document.querySelectorAll('.hours-btn[data-amount]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const amount = parseInt(btn.dataset.amount);
+      doRecharge(amount, level);
+    });
+  });
+}
+
+// 余额足够时显示选项
+function showOptionsAfterPrice(customer, level) {
+  const cash = customer.cash || 0;
+  
+  let rechargeBtnHtml = '';
+  if (cash > 0) {
+    rechargeBtnHtml = `<button class="btn" id="recharge-btn">充值</button>`;
+  }
+  
+  elements.dialogActions.innerHTML = `
+    <button class="btn" id="select-hours-btn">选择上网时长</button>
+    ${rechargeBtnHtml}
+  `;
+  
+  document.getElementById('select-hours-btn').addEventListener('click', () => {
+    addDialogBubble(`我要上网。`, 'customer');
+    setTimeout(() => {
+      showHoursSelector(customer, level);
+    }, 300);
+  });
+  
+  const rechargeBtn = document.getElementById('recharge-btn');
+  if (rechargeBtn) {
+    rechargeBtn.addEventListener('click', () => {
+      addDialogBubble(`我要充值。`, 'customer');
+      setTimeout(() => {
+        showRechargeOptions(customer, level);
+      }, 300);
+    });
+  }
+}
+
+// 执行充值
+async function doRecharge(amount, level) {
+  const customer = gameState.currentCustomer;
+  
+  addDialogBubble(`我要充值${formatCurrency(amount)}。`, 'customer');
+  
+  addDialogBubble('好的，正在为您充值...', 'system');
+  
+  const result = await apiPost('/customer/recharge', {
+    customerId: customer.id,
+    amount: amount
+  });
+  
+  if (result && result.success) {
+    addDialogBubble(`${result.message}，当前余额${formatCurrency(result.customer.balance)}，剩余现金${formatCurrency(result.customer.cash)}。`, 'system');
+    showToast(`充值成功！+${formatCurrency(amount)}`, 'success');
+    
+    gameState.currentCustomer.balance = result.customer.balance;
+    gameState.currentCustomer.cash = result.customer.cash;
+    
+    await refreshGameData();
+    
+    setTimeout(() => {
+      addDialogBubble(`充值成功！请问您想上几个小时？`, 'cashier');
+      setTimeout(() => {
+        showHoursSelector(gameState.currentCustomer, level);
+      }, 500);
+    }, 500);
+  } else {
+    addDialogBubble(`充值失败：${result?.error || '未知错误'}`, 'system');
+    showToast('充值失败，请重试', 'error');
+  }
 }
 
 // 显示时长选择器

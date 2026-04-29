@@ -106,13 +106,14 @@ function generateCustomer(data) {
   const name = NAME_POOL[Math.floor(Math.random() * NAME_POOL.length)];
   const idCard = generateUniqueId(data);
   
-  // 随机选择想要的配置等级
   const levels = Object.keys(CONFIG_LEVELS);
   const targetLevel = levels[Math.floor(Math.random() * levels.length)];
   
-  // 随机携带的金额（目标等级价格的1-5小时）
   const targetPrice = CONFIG_LEVELS[targetLevel].price;
-  const balance = targetPrice * (Math.floor(Math.random() * 5) + 1);
+  const cash = targetPrice * (Math.floor(Math.random() * 5) + 1);
+
+  const isOldCustomer = Math.random() > 0.5;
+  const balance = isOldCustomer ? Math.floor(Math.random() * 50) : 0;
 
   const customer = {
     id: data.customerIdCounter++,
@@ -120,8 +121,9 @@ function generateCustomer(data) {
     idCard,
     targetLevel,
     targetLevelName: CONFIG_LEVELS[targetLevel].name,
+    cash,
     balance,
-    status: 'waiting' // waiting, online, left
+    status: 'waiting'
   };
 
   data.waitingCustomers.push(customer);
@@ -188,7 +190,6 @@ app.post('/api/customer/ask-price', (req, res) => {
 
   const levelConfig = CONFIG_LEVELS[level];
   
-  // 检查是否有可用电脑
   const availableComputers = data.computers.filter(
     c => c.level === level && c.status === 'available'
   );
@@ -198,8 +199,53 @@ app.post('/api/customer/ask-price', (req, res) => {
     level: level,
     levelName: levelConfig.name,
     price: levelConfig.price,
+    balance: customer.balance,
+    cash: customer.cash,
     hasAvailableComputers: availableComputers.length > 0,
     availableCount: availableComputers.length
+  });
+});
+
+// 客户充值
+app.post('/api/customer/recharge', (req, res) => {
+  const { customerId, amount } = req.body;
+  const data = readGameData();
+  
+  const customerIndex = data.waitingCustomers.findIndex(c => c.id === customerId);
+  if (customerIndex === -1) {
+    return res.status(404).json({ error: '客户不存在' });
+  }
+
+  const customer = data.waitingCustomers[customerIndex];
+  
+  if (amount <= 0) {
+    return res.status(400).json({ error: '充值金额必须大于0' });
+  }
+
+  if (customer.cash < amount) {
+    return res.status(400).json({ 
+      error: '现金不足',
+      required: amount,
+      cash: customer.cash
+    });
+  }
+
+  customer.cash -= amount;
+  customer.balance += amount;
+  data.assets += amount;
+
+  saveGameData(data);
+
+  res.json({
+    success: true,
+    message: `${customer.name} 充值成功 ¥${amount}`,
+    customer: {
+      id: customer.id,
+      name: customer.name,
+      balance: customer.balance,
+      cash: customer.cash
+    },
+    amount
   });
 });
 
@@ -230,7 +276,6 @@ app.post('/api/customer/checkin', (req, res) => {
     });
   }
 
-  // 找一台可用的电脑
   const availableComputer = data.computers.find(
     c => c.level === level && c.status === 'available'
   );
@@ -239,22 +284,19 @@ app.post('/api/customer/checkin', (req, res) => {
     return res.status(400).json({ error: '该区域没有可用电脑' });
   }
 
-  // 扣除余额，增加资产
   customer.balance -= totalCost;
-  data.assets += totalCost;
 
-  // 计算下机时间（当前时间 + 小时数，这里用简化的方式，每小时=1分钟实际时间）
   const startTime = Date.now();
-  const durationMs = hours * 60 * 1000; // 简化：1小时=1分钟
+  const durationMs = hours * 60 * 1000;
   const endTime = startTime + durationMs;
 
-  // 将客户从等待队列移到在线队列
   data.waitingCustomers.splice(customerIndex, 1);
   
   const player = {
     id: customer.id,
     name: customer.name,
     idCard: customer.idCard,
+    cash: customer.cash,
     balance: customer.balance,
     level: level,
     levelName: levelConfig.name,
@@ -268,7 +310,6 @@ app.post('/api/customer/checkin', (req, res) => {
 
   data.onlinePlayers.push(player);
 
-  // 更新电脑状态
   availableComputer.status = 'in-use';
   availableComputer.player = player;
 
