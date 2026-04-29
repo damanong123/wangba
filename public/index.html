@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>网吧经营模拟器</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="game-container">
+    <!-- 顶部状态栏 -->
+    <header class="status-bar">
+      <div class="status-item">
+        <span class="label">资产：</span>
+        <span class="value" id="assets">¥10,000</span>
+      </div>
+      <div class="status-item clickable" id="online-count-btn">
+        <span class="label">在线人数：</span>
+        <span class="value" id="online-count">0</span>
+      </div>
+      <div class="status-item">
+        <span class="label">设备运行：</span>
+        <span class="value" id="device-status">0/40</span>
+      </div>
+      <div class="status-item">
+        <span class="label">等待客户：</span>
+        <span class="value" id="waiting-count">0</span>
+      </div>
+      <div class="status-item">
+        <button class="btn" id="generate-customer-btn">生成客户</button>
+      </div>
+      <div class="status-item">
+        <button class="btn btn-warning" id="reset-btn">重置游戏</button>
+      </div>
+    </header>
+
+    <!-- 主游戏区域 -->
+    <main class="main-area">
+      <!-- 收银台 -->
+      <section class="cashier-area" id="cashier-area">
+        <div class="cashier-counter">
+          <div class="cashier-title">收银台</div>
+          <div class="cashier-desk">
+            <div class="cashier-icon">💁</div>
+          </div>
+        </div>
+        
+        <!-- 等待客户列表 -->
+        <div class="waiting-list">
+          <div class="waiting-title">等待队列</div>
+          <div class="waiting-customers" id="waiting-customers">
+            <div class="empty-message">暂无等待客户</div>
+          </div>
+        </div>
+
+        <!-- 客户对话面板 -->
+        <div class="dialog-panel hidden" id="dialog-panel">
+          <div class="dialog-header">
+            <span id="dialog-customer-name">客户</span>
+            <button class="close-btn" id="close-dialog-btn">&times;</button>
+          </div>
+          <div class="dialog-content" id="dialog-content">
+            <!-- 对话内容将动态生成 -->
+          </div>
+          <div class="dialog-actions" id="dialog-actions">
+            <!-- 操作按钮将动态生成 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 电脑区域 -->
+      <section class="computers-area">
+        <!-- 高端区 -->
+        <div class="zone" id="zone-high">
+          <div class="zone-header">
+            <span class="zone-name">高端区</span>
+            <span class="zone-price">¥20/小时</span>
+            <span class="zone-status" id="zone-high-status">0/8 台可用</span>
+          </div>
+          <div class="computers-grid" id="computers-high">
+            <!-- 电脑将动态生成 -->
+          </div>
+        </div>
+
+        <!-- 中端区 -->
+        <div class="zone" id="zone-mid">
+          <div class="zone-header">
+            <span class="zone-name">中端区</span>
+            <span class="zone-price">¥10/小时</span>
+            <span class="zone-status" id="zone-mid-status">0/12 台可用</span>
+          </div>
+          <div class="computers-grid" id="computers-mid">
+            <!-- 电脑将动态生成 -->
+          </div>
+        </div>
+
+        <!-- 平民区 -->
+        <div class="zone" id="zone-low">
+          <div class="zone-header">
+            <span class="zone-name">平民区</span>
+            <span class="zone-price">¥5/小时</span>
+            <span class="zone-status" id="zone-low-status">0/20 台可用</span>
+          </div>
+          <div class="computers-grid" id="computers-low">
+            <!-- 电脑将动态生成 -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 在线玩家弹窗 -->
+    <div class="modal hidden" id="players-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>在线玩家列表</h2>
+          <button class="close-btn" id="close-players-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <table class="players-table">
+            <thead>
+              <tr>
+                <th>电脑编号</th>
+                <th>姓名</th>
+                <th>身份证</th>
+                <th>区域</th>
+                <th>剩余网费</th>
+                <th>剩余时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="players-table-body">
+              <!-- 玩家列表将动态生成 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 下机确认弹窗 -->
+    <div class="modal hidden" id="checkout-modal">
+      <div class="modal-content modal-small">
+        <div class="modal-header">
+          <h2>确认下机</h2>
+          <button class="close-btn" id="close-checkout-modal">&times;</button>
+        </div>
+        <div class="modal-body" id="checkout-modal-body">
+          <!-- 确认信息将动态生成 -->
+        </div>
+        <div class="modal-footer">
+          <button class="btn" id="cancel-checkout-btn">取消</button>
+          <button class="btn btn-danger" id="confirm-checkout-btn">确认下机</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 提示消息 -->
+    <div class="toast hidden" id="toast">
+      <span id="toast-message"></span>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
